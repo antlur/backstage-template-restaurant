@@ -6,6 +6,8 @@ This template was split from [starter-astro at 3ae773f](https://github.com/antlu
 
 The template owns blocks, layouts, module routes and `backstage.setup.json`. Shared build-time helpers come from `@antlur/backstage/website`.
 
+For manual Netlify setup, use `npm run build` and publish `dist`. Keep the command in site settings so managed previews can run their account and output checks. A production branch can host a preview: leave indexing and form submissions off until launch.
+
 A custom-site starting point using Astro and the framework-neutral Backstage SDK. Backstage owns the canonical public content routes, editable content, and media. Astro owns route templates, layouts, block renderers, and site-specific routes not represented in Backstage's graph.
 
 The site builds to static HTML. The SDK runs only during the build, so API credentials are not sent to visitors. A content change requires a new build and deploy; cache-only publishing is not implemented in this starter.
