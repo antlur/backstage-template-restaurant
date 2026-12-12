@@ -1,5 +1,9 @@
-[context.production.environment]
-BACKSTAGE_FORM_SUBMISSIONS_ENABLED = "true"
+[build]
+command = "npm run build"
+publish = "dist"
+
+[build.environment]
+BACKSTAGE_SITE_PROFILE = "restaurant"
 
 [context.deploy-preview.environment]
 BACKSTAGE_SOURCE = "fixture"

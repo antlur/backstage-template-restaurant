@@ -1,16 +1,10 @@
-# Backstage Astro projects
+# Backstage Restaurant Template
 
-| Starting point | Use it for |
-| --- | --- |
-| Repository root (instructions below) | The existing restaurant template, including its blocks, layouts and setup manifest. |
-| [Blank starter](starters/blank/README.md) | Custom sites starting with a page shell and no predefined content blocks. |
-| [SDK website helpers](https://github.com/antlur/backstage-npm#website-builds) | Shared build-time SDK access and canonical CMS page resolution via `@antlur/backstage/website`. |
+Use [antlur/backstage-template-restaurant](https://github.com/antlur/backstage-template-restaurant) for new restaurant sites. Start with the [restaurant launch runbook](RESTAURANT_LAUNCH.md).
 
-The split is staged here so existing sites and pinned setup commits continue to work.
-Both apps install the SDK independently. Upgrade the SDK in each app to pick up shared changes.
-Blocks, layouts, module routes and the restaurant setup manifest remain application-owned.
+This template was split from [starter-astro at 3ae773f](https://github.com/antlur/starter-astro/tree/3ae773fae104347688885e768a6ba018e261c4f3). Existing sites stay on their current repositories. Keep the original block and layout identifiers stable across releases. For a blank site, use [the Astro starter](https://github.com/antlur/starter-astro/tree/main/starters/blank).
 
-## Restaurant template
+The template owns blocks, layouts, module routes and `backstage.setup.json`. Shared build-time helpers come from `@antlur/backstage/website`.
 
 A custom-site starting point using Astro and the framework-neutral Backstage SDK. Backstage owns the canonical public content routes, editable content, and media. Astro owns route templates, layouts, block renderers, and site-specific routes not represented in Backstage's graph.
 
@@ -311,7 +305,7 @@ For a new account, set Headless rendering, enable CMS Custom Blocks, sync the ma
 
 To use a Contact Form block, create and configure its fields in Backstage, sync the block manifest, then select the existing form in the block editor. Older forms without configured fields need field definitions before they can be rendered. The public reCAPTCHA site key is read from Backstage; register each production hostname with the matching reCAPTCHA configuration. The secret API token is only used during the build and is never sent to site visitors.
 
-Form submissions are disabled in `astro dev`, Netlify Deploy Previews, and Netlify branch deploys. Preview forms show a notice, have disabled fields, and contain no action or form-specific submission wiring. Netlify production builds enable submissions. For a non-Netlify production build, set `BACKSTAGE_FORM_SUBMISSIONS_ENABLED=true`; it is false by default. This is a build-time setting, so rebuild after changing it. Do not enable the flag for a preview build.
+Form submissions are disabled in `astro dev`, Netlify Deploy Previews, and Netlify branch deploys. Preview forms show a notice, have disabled fields, and contain no action or form-specific submission wiring. For a verified production site, including Netlify, set `BACKSTAGE_FORM_SUBMISSIONS_ENABLED=true`; it is false by default. This is a build-time setting, so rebuild after changing it. Do not enable the flag for a preview build.
 
 
 ### Backstage theme overrides
