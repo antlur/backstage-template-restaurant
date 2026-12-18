@@ -1,4 +1,8 @@
 # Backstage configures the site-specific build command and publish directory.
+[build]
+# Cancel Git builds across shared sites. Netlify Build Hooks bypass this check.
+ignore = "exit 0"
+
 [build.environment]
 BACKSTAGE_SITE_PROFILE = "restaurant"
 
