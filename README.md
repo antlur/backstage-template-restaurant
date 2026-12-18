@@ -368,9 +368,12 @@ stack should include fallback families in case an external stylesheet fails.
 After rebuilding, verify the actual fonts load on the preview and production
 domains, on headings and in the opened mobile navigation as well as body text.
 
-A baked site's colors change on its next production rebuild. Configure the site's
-opt-in Backstage build hook to rebuild after editor changes, or trigger its usual
-production deployment manually.
+A site's colors change on its next rebuild. Use **Deploy** in Backstage to build
+the latest commit through that site's Netlify Build Hook. The shared template
+[ignores Git builds](https://docs.netlify.com/build/configure-builds/ignore-builds/)
+in `netlify.toml`. A push can leave a canceled deploy entry but should not publish
+every site. Keep Netlify builds enabled so hooks work. For a standalone fork
+that should deploy on push, remove the `ignore` line.
 
 
 ## Search indexing
